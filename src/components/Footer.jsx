@@ -92,28 +92,28 @@ const Footer = () => {
           </ul>
         </motion.div>
         
-        {/* USEFUL LINKS */}
+        {/* USEFUL LINKS - Centered heading, 2 columns with flex */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl text-left">
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl text-center">
             USEFUL LINKS
           </h3>
-          <ul className="list-none">
+          <div className="flex flex-wrap justify-center gap-x-6 sm:gap-x-8 md:gap-x-10 gap-y-2 sm:gap-y-2.5 md:gap-y-3">
             {usefulLinks.map((link, index) => (
-              <motion.li 
+              <motion.div 
                 key={index}
                 whileHover={{ x: 5 }}
-                className="mb-2 sm:mb-2.5 md:mb-3 lg:mb-[12px]"
+                className="w-[calc(50%-12px)] sm:w-[calc(50%-16px)] md:w-[calc(50%-20px)]"
               >
                 <a 
                   href={link.path}
                   onClick={(e) => handleNavigation(link.path, e)}
-                  className="text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] hover:underline"
+                  className="text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] hover:underline inline-block text-center w-full"
                 >
                   {link.name}
                 </a>
-              </motion.li>
+              </motion.div>
             ))}
-          </ul>
+          </div>
         </motion.div>
         
         {/* DOWNLOAD APP - Centered heading on mobile */}
