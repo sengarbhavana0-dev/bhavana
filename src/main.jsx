@@ -5,6 +5,7 @@ import './index.css';
 import App from './App.jsx';
 import HeroCarousel from './components/HeroCarousel';
 import CategoriesSection from './components/CategoriesSection';
+import Services from './components/Services';
 import CitiesAndSearches from './components/CitiesAndSearches';
 import PartyPlan from './components/PartyPlan';
 import Wishlist from './components/Wishlist';
@@ -28,6 +29,7 @@ createRoot(document.getElementById('root')).render(
             <>
               <HeroCarousel />
               <CategoriesSection />
+              <Services />
               <CitiesAndSearches />
             </>
           } />
@@ -35,6 +37,7 @@ createRoot(document.getElementById('root')).render(
             <>
               <HeroCarousel />
               <CategoriesSection />
+              <Services />
               <CitiesAndSearches />
             </>
           } />
@@ -42,6 +45,7 @@ createRoot(document.getElementById('root')).render(
             <>
               <HeroCarousel />
               <CategoriesSection />
+              <Services />
               <CitiesAndSearches />
             </>
           } />

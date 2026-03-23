@@ -11,6 +11,7 @@ const ReadyToEatCategory = () => {
   const [toastMessage, setToastMessage] = useState({ title: '', message: '' });
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
+  const [categoryBarTop, setCategoryBarTop] = useState(0);
 
   const products = [
     {
@@ -109,6 +110,22 @@ const ReadyToEatCategory = () => {
       a: 'You can microwave for 2-3 minutes or heat in a pan on stove top. Do not boil.'
     }
   ];
+
+  // Get navbar height for sticky positioning
+  useEffect(() => {
+    const getNavbarHeight = () => {
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        const navbarHeight = navbar.offsetHeight;
+        setCategoryBarTop(navbarHeight);
+      }
+    };
+    
+    getNavbarHeight();
+    window.addEventListener('resize', getNavbarHeight);
+    
+    return () => window.removeEventListener('resize', getNavbarHeight);
+  }, []);
 
   // Load cart and wishlist from localStorage
   useEffect(() => {
@@ -227,12 +244,13 @@ const ReadyToEatCategory = () => {
 
   return (
     <div className="bg-gray-100 text-gray-800 font-['Inter'] min-h-screen">
-      {/* Category Bar */}
+      {/* Category Bar - Sticky with dynamic top position */}
       <motion.section 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-[#ded9d7] py-[14px] sticky top-0 z-40 shadow-sm"
+        className="bg-[#ded9d7] py-[14px] sticky z-40 shadow-sm transition-all duration-300"
+        style={{ top: `${categoryBarTop}px` }}
       >
         <div className="flex justify-center gap-[80px] text-[18px] font-medium flex-wrap px-4">
           {categories.map((category, index) => (

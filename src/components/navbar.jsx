@@ -252,7 +252,7 @@ const Navbar = () => {
   const mobileMenuVariants = {
     closed: {
       opacity: 0,
-      x: '100%',
+      x: '-100%',
       transition: { duration: 0.3, ease: 'easeInOut' }
     },
     open: {
@@ -265,8 +265,32 @@ const Navbar = () => {
   return (
     <>
       <nav className="sticky top-0 z-50 flex justify-between items-center px-[20px] md:px-[60px] py-[12px] bg-white shadow-sm hover:shadow-md transition-all duration-300">
-        {/* Logo and Location Section */}
-        <div className="flex items-center gap-[30px]">
+        {/* Left Side - Hamburger and Location */}
+        <div className="flex items-center gap-[15px] md:gap-[30px]">
+          {/* Animated Hamburger Button - Only on mobile */}
+          <motion.button
+            className="hamburger-btn lg:hidden flex flex-col justify-center items-center w-10 h-10 cursor-pointer relative z-50"
+            onClick={toggleMobileMenu}
+            whileTap={{ scale: 0.95 }}
+          >
+            <motion.div
+              variants={lineVariants}
+              animate={isMobileMenuOpen ? 'open' : 'closed'}
+              className="w-6 h-0.5 bg-gray-700 rounded-full mb-1.5"
+            />
+            <motion.div
+              variants={line2Variants}
+              animate={isMobileMenuOpen ? 'open' : 'closed'}
+              className="w-6 h-0.5 bg-gray-700 rounded-full mb-1.5"
+            />
+            <motion.div
+              variants={line3Variants}
+              animate={isMobileMenuOpen ? 'open' : 'closed'}
+              className="w-6 h-0.5 bg-gray-700 rounded-full"
+            />
+          </motion.button>
+
+          {/* Logo - Only visible on desktop */}
           <a 
             href="#" 
             onClick={(e) => {
@@ -274,25 +298,26 @@ const Navbar = () => {
               navigate('/');
               setIsMobileMenuOpen(false);
             }}
-            className="text-[24px] font-bold tracking-tight group cursor-pointer no-underline"
+            className="hidden lg:block text-[24px] font-bold tracking-tight group cursor-pointer no-underline"
           >
             <span className="text-red-600 inline-block transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-md">i</span>
             am
             <span className="text-green-500 inline-block transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-md">FRESH</span>
           </a>
 
+          {/* Location - Icon only on mobile, with text on desktop */}
           <motion.div 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
             onClick={openLocationModal}
-            className="hidden md:flex items-center gap-[6px] border border-dashed border-gray-300 px-[14px] py-[6px] rounded bg-gray-50 cursor-pointer text-sm transition-all duration-300 hover:border-green-500 hover:bg-green-50 group"
+            className="flex items-center gap-[6px] border border-dashed border-gray-300 px-[10px] md:px-[14px] py-[6px] rounded bg-gray-50 cursor-pointer text-sm transition-all duration-300 hover:border-green-500 hover:bg-green-50 group"
           >
             <i className="fa-solid fa-location-dot text-gray-600 transition-colors duration-300 group-hover:text-green-600"></i>
-            <span className="text-gray-700 transition-colors duration-300 group-hover:text-green-700">{selectedLocation}</span>
+            <span className="hidden md:inline text-gray-700 transition-colors duration-300 group-hover:text-green-700">{selectedLocation}</span>
           </motion.div>
         </div>
 
-        {/* Desktop Navigation */}
+        {/* Right Side - Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-[28px]">
           {/* Party Plan Button */}
           <motion.button 
@@ -442,7 +467,7 @@ const Navbar = () => {
           </motion.div>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Right Side - Cart Icon Only */}
         <div className="flex items-center gap-4 lg:hidden">
           {/* Mobile Cart Icon */}
           <motion.div 
@@ -455,33 +480,10 @@ const Navbar = () => {
               {cartCount}
             </span>
           </motion.div>
-
-          {/* Animated Hamburger Button */}
-          <motion.button
-            className="hamburger-btn flex flex-col justify-center items-center w-10 h-10 cursor-pointer relative z-50"
-            onClick={toggleMobileMenu}
-            whileTap={{ scale: 0.95 }}
-          >
-            <motion.div
-              variants={lineVariants}
-              animate={isMobileMenuOpen ? 'open' : 'closed'}
-              className="w-6 h-0.5 bg-gray-700 rounded-full mb-1.5"
-            />
-            <motion.div
-              variants={line2Variants}
-              animate={isMobileMenuOpen ? 'open' : 'closed'}
-              className="w-6 h-0.5 bg-gray-700 rounded-full mb-1.5"
-            />
-            <motion.div
-              variants={line3Variants}
-              animate={isMobileMenuOpen ? 'open' : 'closed'}
-              className="w-6 h-0.5 bg-gray-700 rounded-full"
-            />
-          </motion.button>
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay - Slides from LEFT */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <>
@@ -499,7 +501,7 @@ const Navbar = () => {
               initial="closed"
               animate="open"
               exit="closed"
-              className="fixed top-0 right-0 w-[280px] h-full bg-white shadow-2xl z-[1000] lg:hidden flex flex-col"
+              className="fixed top-0 left-0 w-[280px] h-full bg-white shadow-2xl z-[1000] lg:hidden flex flex-col"
             >
               {/* Mobile Menu Header */}
               <div className="flex justify-between items-center p-5 border-b">
@@ -514,18 +516,6 @@ const Navbar = () => {
 
               {/* Mobile Menu Content */}
               <div className="flex-1 overflow-y-auto p-5">
-                {/* Location */}
-                <div 
-                  onClick={() => {
-                    openLocationModal();
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="flex items-center gap-3 p-3 mb-4 border border-dashed border-gray-300 rounded-lg bg-gray-50 cursor-pointer"
-                >
-                  <i className="fa-solid fa-location-dot text-green-600"></i>
-                  <span className="text-gray-700">{selectedLocation}</span>
-                </div>
-
                 {/* Party Plan */}
                 <button
                   onClick={openPartyPlan}
