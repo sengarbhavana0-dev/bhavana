@@ -6,19 +6,19 @@ const Footer = () => {
   const navigate = useNavigate();
 
   const categories = [
-    { name: 'Online Fish Store in Nagpur', path: '/categories/fish.html', icon: 'fa-regular fa-thumbs-up' },
-    { name: 'Online Mutton Store in Nagpur', path: '/categories/mutton.html', icon: 'fa-regular fa-thumbs-up' },
-    { name: 'Online Chicken Store in Nagpur', path: '/categories/chicken.html', icon: 'fa-regular fa-thumbs-up' },
-    { name: 'Online Eggs Store in Nagpur', path: '/categories/eggs.html', icon: 'fa-regular fa-thumbs-up' },
-    { name: 'Online Marinades Store in Nagpur', path: '/categories/marinades.html', icon: 'fa-regular fa-thumbs-up' },
-    { name: 'Online Ready to Eat Store in Nagpur', path: '/categories/ready-to-eat.html', icon: 'fa-regular fa-thumbs-up' }
+    { name: 'Online Fish Store in Nagpur', path: '/categories/fish', icon: 'fa-regular fa-thumbs-up' },
+    { name: 'Online Mutton Store in Nagpur', path: '/categories/mutton', icon: 'fa-regular fa-thumbs-up' },
+    { name: 'Online Chicken Store in Nagpur', path: '/categories/chicken', icon: 'fa-regular fa-thumbs-up' },
+    { name: 'Online Eggs Store in Nagpur', path: '/categories/eggs', icon: 'fa-regular fa-thumbs-up' },
+    { name: 'Online Marinades Store in Nagpur', path: '/categories/marinades', icon: 'fa-regular fa-thumbs-up' },
+    { name: 'Online Ready to Eat Store in Nagpur', path: '/categories/ready-to-eat', icon: 'fa-regular fa-thumbs-up' }
   ];
 
   const usefulLinks = [
     { name: 'Recipe Book', path: '/recipe' },
-    { name: 'Contact Us', path: '/contact.html' },
-    { name: 'Privacy Policy', path: '/privacy-policy.html' },
-    { name: 'Terms & Conditions', path: '/terms.html' },
+    { name: 'Contact Us', path: '/contact' },
+    { name: 'Privacy Policy', path: '/privacy-policy' },
+    { name: 'Terms & Conditions', path: '/terms' },
     { name: 'bulk Enquiry', path: '/party-plan' }
   ];
 
@@ -31,7 +31,6 @@ const Footer = () => {
   const handleNavigation = (path, event) => {
     event.preventDefault();
     navigate(path);
-    // Scroll to top when navigating
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -63,27 +62,30 @@ const Footer = () => {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="bg-[#969696] text-white pt-[60px] mt-[30px]"
+      className="bg-[#969696] text-white pt-8 sm:pt-12 md:pt-16 lg:pt-[60px] mt-8 sm:mt-12 md:mt-16 lg:mt-[30px]"
     >
       {/* MAIN FOOTER CONTENT */}
-      <div className="footer-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[40px] px-[80px]">
+      <div className="footer-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10 lg:gap-[40px] px-4 sm:px-6 md:px-8 lg:px-[80px]">
         
         {/* CATEGORIES */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-[20px] font-semibold text-white">CATEGORIES</h3>
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+            CATEGORIES
+          </h3>
           <ul className="list-none">
             {categories.map((category, index) => (
               <motion.li 
                 key={index}
                 whileHover={{ x: 5 }}
-                className="mb-[12px]"
+                className="mb-2 sm:mb-2.5 md:mb-3 lg:mb-[12px]"
               >
                 <a 
                   href={category.path}
                   onClick={(e) => handleNavigation(category.path, e)}
-                  className="text-[15px] hover:underline inline-flex items-center gap-2"
+                  className="text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] hover:underline inline-flex items-center gap-2"
                 >
-                  <i className={category.icon}></i> {category.name}
+                  <i className={category.icon}></i> 
+                  <span className="truncate">{category.name}</span>
                 </a>
               </motion.li>
             ))}
@@ -92,18 +94,20 @@ const Footer = () => {
         
         {/* USEFUL LINKS */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-[20px] font-semibold text-white">USEFUL LINKS</h3>
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+            USEFUL LINKS
+          </h3>
           <ul className="list-none">
             {usefulLinks.map((link, index) => (
               <motion.li 
                 key={index}
                 whileHover={{ x: 5 }}
-                className="mb-[12px]"
+                className="mb-2 sm:mb-2.5 md:mb-3 lg:mb-[12px]"
               >
                 <a 
                   href={link.path}
                   onClick={(e) => handleNavigation(link.path, e)}
-                  className="text-[15px] hover:underline"
+                  className="text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] hover:underline"
                 >
                   {link.name}
                 </a>
@@ -114,7 +118,9 @@ const Footer = () => {
         
         {/* DOWNLOAD APP */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-[20px] font-semibold text-white">DOWNLOAD APP</h3>
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+            DOWNLOAD APP
+          </h3>
           <motion.a 
             href="#"
             whileHover={{ scale: 1.05 }}
@@ -123,7 +129,7 @@ const Footer = () => {
           >
             <img 
               src="https://iamfresh.in/resources/assets/frontend/img/apple-store.png" 
-              className="w-[150px] mb-[15px]"
+              className="w-[100px] sm:w-[120px] md:w-[130px] lg:w-[150px] mb-2 sm:mb-3 md:mb-4 lg:mb-[15px]"
               alt="Download on App Store"
             />
           </motion.a>
@@ -135,7 +141,7 @@ const Footer = () => {
           >
             <img 
               src="https://iamfresh.in/resources/assets/frontend/img/goggle-play-store.png" 
-              className="w-[150px]"
+              className="w-[100px] sm:w-[120px] md:w-[130px] lg:w-[150px]"
               alt="Get it on Google Play"
             />
           </motion.a>
@@ -143,8 +149,10 @@ const Footer = () => {
         
         {/* SOCIAL LINKS */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-[20px] font-semibold text-white">SOCIAL LINK</h3>
-          <div className="flex gap-[10px]">
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+            SOCIAL LINK
+          </h3>
+          <div className="flex gap-2 sm:gap-3 md:gap-4 lg:gap-[10px]">
             {socialLinks.map((social, index) => (
               <motion.a 
                 key={index}
@@ -155,7 +163,7 @@ const Footer = () => {
               >
                 <img 
                   src={social.img} 
-                  className="w-[50px]"
+                  className="w-[30px] sm:w-[35px] md:w-[40px] lg:w-[50px]"
                   alt={social.name}
                 />
               </motion.a>
@@ -167,14 +175,14 @@ const Footer = () => {
       {/* FULL WIDTH BOTTOM BAR */}
       <motion.div 
         variants={itemVariants}
-        className="footer-bottom bg-[#7f7f7f] text-center text-[10px] py-[15px] mt-[40px] w-full"
+        className="footer-bottom bg-[#7f7f7f] text-center text-[8px] sm:text-[9px] md:text-[10px] py-3 sm:py-4 md:py-5 lg:py-[15px] mt-6 sm:mt-8 md:mt-10 lg:mt-[40px] w-full"
       >
-        <p className="mb-[5px]">All Right reserved by IamFresh.</p>
+        <p className="mb-1 sm:mb-2 md:mb-3 lg:mb-[5px]">All Right reserved by IamFresh.</p>
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="px-[100px] leading-[18px]"
+          className="px-4 sm:px-6 md:px-8 lg:px-[100px] leading-[14px] sm:leading-[15px] md:leading-[16px] lg:leading-[18px] text-[8px] sm:text-[9px] md:text-[10px]"
         >
           IamFresh is your one-stop fresh meat delivery shop. In here, you get nothing but the freshest meat & seafood, delivered straight to your doorstep. Now you can buy meat online anytime at your convenience. Indulge in our diverse selection: Chicken, Mutton, Fish, Marinades Food.
         </motion.p>
