@@ -12,42 +12,42 @@ const CategoriesSection = () => {
       id: 'fish',
       name: 'Fish',
       image: fishImage,  
-      path: '/Categories/fish.html',
+      path: '/categories/fish',
       altText: 'Fresh Fish'
     },
     {
       id: 'mutton',
       name: 'Mutton',
       image: fishImage,  
-      path: '/Categories/mutton.html',
+      path: '/categories/mutton',
       altText: 'Fresh Mutton'
     },
     {
       id: 'chicken',
       name: 'Chicken',
       image: fishImage,
-      path: '/Categories/chicken.html',
+      path: '/categories/chicken',
       altText: 'Fresh Chicken'
     },
     {
       id: 'eggs',
       name: 'Eggs',
       image: fishImage,
-      path: '/Categories/eggs.html',
+      path: '/categories/eggs',
       altText: 'Fresh Eggs'
     },
     {
       id: 'marinades',
       name: 'Marinades',
       image: fishImage,
-      path: '/Categories/marinades.html',
+      path: '/categories/marinades',
       altText: 'Marinated Products'
     },
     {
       id: 'ready-to-eat',
       name: 'Ready to Eat',
       image: fishImage,
-      path: '/Categories/ready-to-eat.html',
+      path: '/categories/ready-to-eat',
       altText: 'Ready to Eat Meals'
     }
   ];
@@ -97,7 +97,7 @@ const CategoriesSection = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex gap-8 overflow-x-auto pb-5 lg:flex-wrap lg:justify-center lg:overflow-x-visible categories-wrapper"
+          className="categories-wrapper"
           style={{ scrollBehavior: 'smooth' }}
         >
           {categories.map((category) => (
@@ -106,7 +106,7 @@ const CategoriesSection = () => {
               href={category.path}
               variants={itemVariants}
               onClick={(e) => handleCategoryClick(category.path, e)}
-              className="min-w-[220px] no-underline text-inherit cursor-pointer"
+              className="category-item"
               onMouseEnter={() => setHoveredCategory(category.id)}
               onMouseLeave={() => setHoveredCategory(null)}
             >
@@ -152,31 +152,60 @@ const CategoriesSection = () => {
       </div>
 
       <style>{`
+        /* Mobile: 2 columns, 3 rows with flex wrap */
+        .categories-wrapper {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 32px;
+        }
+        
+        .category-item {
+          min-width: calc(50% - 32px);
+          max-width: calc(50% - 32px);
+          flex: 0 0 calc(50% - 32px);
+          text-decoration: none;
+          color: inherit;
+          cursor: pointer;
+        }
+        
+        /* Desktop: Horizontal scroll */
         @media (min-width: 1024px) {
           .categories-wrapper {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            overflow-x: visible;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            gap: 32px;
+            padding: 0 0 20px 0;
+          }
+          
+          .category-item {
+            min-width: 220px;
+            max-width: 220px;
+            flex: 0 0 220px;
           }
         }
         
-        .categories-wrapper::-webkit-scrollbar {
-          height: 8px;
-        }
-        
-        .categories-wrapper::-webkit-scrollbar-track {
-          background: #e5e7eb;
-          border-radius: 4px;
-        }
-        
-        .categories-wrapper::-webkit-scrollbar-thumb {
-          background: #9ca3af;
-          border-radius: 4px;
-        }
-        
-        .categories-wrapper::-webkit-scrollbar-thumb:hover {
-          background: #6b7280;
+        /* Custom scrollbar styling for desktop */
+        @media (min-width: 1024px) {
+          .categories-wrapper::-webkit-scrollbar {
+            height: 8px;
+          }
+          
+          .categories-wrapper::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 4px;
+          }
+          
+          .categories-wrapper::-webkit-scrollbar-thumb {
+            background: #9ca3af;
+            border-radius: 4px;
+          }
+          
+          .categories-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+          }
         }
       `}</style>
     </section>
