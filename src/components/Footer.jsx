@@ -69,7 +69,7 @@ const Footer = () => {
         
         {/* CATEGORIES */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl text-left">
             CATEGORIES
           </h3>
           <ul className="list-none">
@@ -94,7 +94,7 @@ const Footer = () => {
         
         {/* USEFUL LINKS */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl text-left">
             USEFUL LINKS
           </h3>
           <ul className="list-none">
@@ -116,43 +116,45 @@ const Footer = () => {
           </ul>
         </motion.div>
         
-        {/* DOWNLOAD APP */}
+        {/* DOWNLOAD APP - Centered heading on mobile */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl text-center sm:text-left">
             DOWNLOAD APP
           </h3>
-          <motion.a 
-            href="#"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="block"
-          >
-            <img 
-              src="https://iamfresh.in/resources/assets/frontend/img/apple-store.png" 
-              className="w-[100px] sm:w-[120px] md:w-[130px] lg:w-[150px] mb-2 sm:mb-3 md:mb-4 lg:mb-[15px]"
-              alt="Download on App Store"
-            />
-          </motion.a>
-          <motion.a 
-            href="#"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="block"
-          >
-            <img 
-              src="https://iamfresh.in/resources/assets/frontend/img/goggle-play-store.png" 
-              className="w-[100px] sm:w-[120px] md:w-[130px] lg:w-[150px]"
-              alt="Get it on Google Play"
-            />
-          </motion.a>
+          <div className="flex flex-row justify-between gap-2 sm:gap-3 md:gap-4 lg:gap-0">
+            <motion.a 
+              href="#"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="block flex-1"
+            >
+              <img 
+                src="https://iamfresh.in/resources/assets/frontend/img/apple-store.png" 
+                className="w-full max-w-[100px] sm:max-w-[120px] md:max-w-[130px] lg:max-w-[150px] mx-auto"
+                alt="Download on App Store"
+              />
+            </motion.a>
+            <motion.a 
+              href="#"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="block flex-1"
+            >
+              <img 
+                src="https://iamfresh.in/resources/assets/frontend/img/goggle-play-store.png" 
+                className="w-full max-w-[100px] sm:max-w-[120px] md:max-w-[130px] lg:max-w-[150px] mx-auto"
+                alt="Get it on Google Play"
+              />
+            </motion.a>
+          </div>
         </motion.div>
         
-        {/* SOCIAL LINKS */}
+        {/* SOCIAL LINKS - Centered heading on mobile */}
         <motion.div variants={itemVariants} className="footer-col">
-          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl">
+          <h3 className="mb-3 sm:mb-4 md:mb-5 lg:mb-[20px] font-semibold text-white text-base sm:text-lg md:text-xl text-center sm:text-left">
             SOCIAL LINK
           </h3>
-          <div className="flex gap-2 sm:gap-3 md:gap-4 lg:gap-[10px]">
+          <div className="flex justify-around sm:justify-start gap-2 sm:gap-3 md:gap-4 lg:gap-[10px]">
             {socialLinks.map((social, index) => (
               <motion.a 
                 key={index}
@@ -163,7 +165,7 @@ const Footer = () => {
               >
                 <img 
                   src={social.img} 
-                  className="w-[30px] sm:w-[35px] md:w-[40px] lg:w-[50px]"
+                  className="w-[35px] sm:w-[35px] md:w-[40px] lg:w-[50px]"
                   alt={social.name}
                 />
               </motion.a>
