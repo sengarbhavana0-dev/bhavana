@@ -8,47 +8,46 @@ const RecipeBook = () => {
   const [currentFilter, setCurrentFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [showFilterMenu, setShowFilterMenu] = useState(false);
-  const [toastMessage, setToastMessage] = useState(null);
   const filterMenuRef = useRef(null);
   const filterButtonRef = useRef(null);
   
   const itemsPerPage = 10;
 
-  // Recipe data
+  // Recipe data with slug and type for navigation
   const recipes = [
-    { title: "Ambur Chicken", author: "IamFresh", category: "Chicken", image: null,
+    { title: "Ambur Chicken", author: "IamFresh", category: "Chicken", image: null, slug: "ambur-chicken", type: "regular",
       method: "Marinate chicken with red chillies & fennel. Slow cook with curd.", time: "90 min", date: "2022-03-28" },
-    { title: "Prawn Pulao", author: "IamFresh", category: "Prawns", image: "https://images.unsplash.com/photo-1604908176997-431c1c5c1f59?w=200&h=150&fit=crop",
+    { title: "Prawn Pulao", author: "IamFresh", category: "Prawns", image: "https://images.unsplash.com/photo-1604908176997-431c1c5c1f59?w=200&h=150&fit=crop", slug: "prawn-pulao", type: "regular",
       method: "Sauté prawns with onions, layer with basmati & coconut milk.", time: "90 min", date: "2022-03-24" },
-    { title: "Chicken Biryani", author: "IamFresh", category: "Biryani", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=150&fit=crop",
+    { title: "Chicken Biryani", author: "IamFresh", category: "Biryani", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=150&fit=crop", slug: "chicken-biryani", type: "biryani",
       method: "Marinate chicken, layer with half-cooked rice & saffron.", time: "80 min", date: "2022-03-20" },
-    { title: "Fish Curry", author: "IamFresh", category: "Fish", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&h=150&fit=crop",
+    { title: "Fish Curry", author: "IamFresh", category: "Fish", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&h=150&fit=crop", slug: "fish-curry", type: "regular",
       method: "Cook fish in coconut gravy with spices.", time: "60 min", date: "2022-03-18" },
-    { title: "Mutton Masala", author: "IamFresh", category: "Main Course", image: "https://images.unsplash.com/photo-1604909052743-94e838986d24?w=200&h=150&fit=crop",
+    { title: "Mutton Masala", author: "IamFresh", category: "Main Course", image: "https://images.unsplash.com/photo-1604909052743-94e838986d24?w=200&h=150&fit=crop", slug: "mutton-masala", type: "regular",
       method: "Brown mutton, add spices & pressure cook.", time: "95 min", date: "2022-03-15" },
-    { title: "Egg Curry", author: "IamFresh", category: "Main Course", image: null,
+    { title: "Egg Curry", author: "IamFresh", category: "Main Course", image: null, slug: "egg-curry", type: "regular",
       method: "Boiled eggs simmered in onion-tomato masala.", time: "35 min", date: "2022-04-05" },
-    { title: "Pepper Chicken", author: "IamFresh", category: "Chicken", image: null,
+    { title: "Pepper Chicken", author: "IamFresh", category: "Chicken", image: null, slug: "pepper-chicken", type: "regular",
       method: "Sauté chicken with crushed pepper, curry leaves.", time: "45 min", date: "2022-05-01" },
-    { title: "Grilled Fish", author: "IamFresh", category: "Fish", image: "https://images.unsplash.com/photo-1629701214829-9f3c5e98f5b3?w=200&h=150&fit=crop",
+    { title: "Grilled Fish", author: "IamFresh", category: "Fish", image: "https://images.unsplash.com/photo-1629701214829-9f3c5e98f5b3?w=200&h=150&fit=crop", slug: "grilled-fish", type: "regular",
       method: "Marinate fish with lemon & herbs, grill until charred.", time: "40 min", date: "2022-05-10" },
-    { title: "Butter Chicken", author: "IamFresh", category: "Chicken", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=150&fit=crop",
+    { title: "Butter Chicken", author: "IamFresh", category: "Chicken", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=150&fit=crop", slug: "butter-chicken", type: "regular",
       method: "Tandoori chicken in rich tomato-butter gravy.", time: "70 min", date: "2022-05-12" },
-    { title: "Tangdi Kabab", author: "IamFresh", category: "Kebab", image: null,
+    { title: "Tangdi Kabab", author: "IamFresh", category: "Kebab", image: null, slug: "tangdi-kabab", type: "regular",
       method: "Marinate drumsticks with malai & spices, roast.", time: "60 min", date: "2022-05-15" },
-    { title: "Goan Fish Curry", author: "IamFresh", category: "Fish", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&h=150&fit=crop",
+    { title: "Goan Fish Curry", author: "IamFresh", category: "Fish", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&h=150&fit=crop", slug: "goan-fish-curry", type: "regular",
       method: "Coconut curry with kokum and kingfish.", time: "55 min", date: "2022-05-18" },
-    { title: "Chicken Lollipop", author: "IamFresh", category: "Snacks", image: null,
+    { title: "Chicken Lollipop", author: "IamFresh", category: "Snacks", image: null, slug: "chicken-lollipop", type: "regular",
       method: "Deep fried chicken wings in Schezwan sauce.", time: "40 min", date: "2022-05-20" },
-    { title: "Prawn Gassi", author: "IamFresh", category: "Prawns", image: "https://images.unsplash.com/photo-1604908176997-431c1c5c1f59?w=200&h=150&fit=crop",
+    { title: "Prawn Gassi", author: "IamFresh", category: "Prawns", image: "https://images.unsplash.com/photo-1604908176997-431c1c5c1f59?w=200&h=150&fit=crop", slug: "prawn-gassi", type: "regular",
       method: "Mangalorean prawn curry with coconut.", time: "50 min", date: "2022-05-22" },
-    { title: "Fish Finger", author: "IamFresh", category: "Snacks", image: null,
+    { title: "Fish Finger", author: "IamFresh", category: "Snacks", image: null, slug: "fish-finger", type: "regular",
       method: "Crispy breaded fish strips, deep fried.", time: "30 min", date: "2022-06-01" },
-    { title: "Chicken Soup", author: "IamFresh", category: "Soups", image: null,
+    { title: "Chicken Soup", author: "IamFresh", category: "Soups", image: null, slug: "chicken-soup", type: "regular",
       method: "Clear soup with shredded chicken and herbs.", time: "25 min", date: "2022-06-03" },
-    { title: "Prawn Cutlet", author: "IamFresh", category: "Snacks", image: null,
+    { title: "Prawn Cutlet", author: "IamFresh", category: "Snacks", image: null, slug: "prawn-cutlet", type: "regular",
       method: "Minced prawns coated in breadcrumbs and fried.", time: "35 min", date: "2022-06-05" },
-    { title: "Biryani (Prawn)", author: "IamFresh", category: "Biryani", image: "https://images.unsplash.com/photo-1604908176997-431c1c5c1f59?w=200&h=150&fit=crop",
+    { title: "Biryani (Prawn)", author: "IamFresh", category: "Biryani", image: "https://images.unsplash.com/photo-1604908176997-431c1c5c1f59?w=200&h=150&fit=crop", slug: "prawn-biryani", type: "biryani",
       method: "Layered prawn biryani with aromatic spices.", time: "85 min", date: "2022-06-07" }
   ];
 
@@ -88,14 +87,6 @@ const RecipeBook = () => {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  // Auto-hide toast message
-  useEffect(() => {
-    if (toastMessage) {
-      const timer = setTimeout(() => setToastMessage(null), 1900);
-      return () => clearTimeout(timer);
-    }
-  }, [toastMessage]);
-
   const filteredRecipes = currentFilter === 'all' 
     ? recipes 
     : recipes.filter(r => r.category === currentFilter);
@@ -109,7 +100,6 @@ const RecipeBook = () => {
     setCurrentFilter(category);
     setCurrentPage(1);
     setShowFilterMenu(false);
-    showToast(`Filter: ${category === 'all' ? 'All' : category}`);
   };
 
   const handlePageChange = (page) => {
@@ -119,14 +109,16 @@ const RecipeBook = () => {
     }
   };
 
-  const openRecipe = (title) => {
-    showToast(`Opening ${title} recipe page (coming soon)`);
-    // Navigate to recipe detail page if needed
-    // navigate(`/recipe/${title.toLowerCase().replace(/\s+/g, '-')}`);
-  };
-
-  const showToast = (message) => {
-    setToastMessage(message);
+  const openRecipe = (recipe) => {
+    // Check if it's a biryani recipe
+    if (recipe.type === 'biryani' || recipe.category === 'Biryani') {
+      // Navigate to the BiryaniRecipe page
+      navigate('/recipe/biryani');
+    } else {
+      // For other recipes, you can add more recipe pages later
+      // Uncomment to navigate to dynamic recipe pages when available
+      // navigate(`/recipe/${recipe.slug}`);
+    }
   };
 
   const containerVariants = {
@@ -175,29 +167,28 @@ const RecipeBook = () => {
 
   return (
     <div className="bg-gray-100 font-['Inter'] min-h-screen">
-      {/* Main Content */}
-      <div className="ml-[80px] mr-[80px] mt-8 mb-16">
-        {/* Header + Filter */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-          <h1 className="text-2xl font-semibold text-gray-800 flex items-center gap-2">
-            <i className="fa-solid fa-book-open text-green-600"></i>
-            Non‑Veg Recipe Book (
-            <span className="text-red-500 font-bold">{filteredRecipes.length}</span>
-            )
+      {/* Main Content - Responsive */}
+      <div className="px-4 sm:px-8 md:px-12 lg:px-[80px] py-4 sm:py-6 md:py-8 mb-8 sm:mb-12 md:mb-16">
+        {/* Header + Filter - Responsive */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 gap-3 sm:gap-4">
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 flex items-center gap-2">
+            <i className="fa-solid fa-book-open text-green-600 text-lg sm:text-2xl"></i>
+            <span className="text-base sm:text-lg md:text-xl">Non‑Veg Recipe Book</span>
+            <span className="text-red-500 font-bold text-sm sm:text-base">({filteredRecipes.length})</span>
           </h1>
 
-          {/* Filter Dropdown */}
-          <div className="relative">
+          {/* Filter Dropdown - Responsive */}
+          <div className="relative w-full sm:w-auto">
             <motion.button
               ref={filterButtonRef}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setShowFilterMenu(!showFilterMenu)}
-              className="bg-white border border-gray-300 px-5 py-2 rounded-full text-sm shadow-sm flex items-center gap-2 hover:bg-gray-50 transition"
+              className="bg-white border border-gray-300 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 hover:bg-gray-50 transition w-full sm:w-auto"
             >
               <i className="fa-solid fa-sliders-h text-gray-500"></i> 
               Filter 
-              <span className="font-semibold text-green-700 ml-1">
+              <span className="font-semibold text-green-700 ml-1 truncate max-w-[100px] sm:max-w-none">
                 {currentFilter === 'all' ? 'All' : currentFilter}
               </span> 
               ▼
@@ -211,13 +202,13 @@ const RecipeBook = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl p-2 z-10 border max-h-80 overflow-y-auto"
+                  className="absolute right-0 left-0 sm:left-auto mt-2 w-full sm:w-56 bg-white rounded-xl shadow-xl p-2 z-10 border max-h-80 overflow-y-auto"
                 >
                   {filterCategories.map((cat) => (
                     <button
                       key={cat.id}
                       onClick={() => handleFilterChange(cat.id)}
-                      className={`block w-full text-left px-3 py-2 rounded-lg transition ${
+                      className={`block w-full text-left px-3 py-2 rounded-lg transition text-sm ${
                         currentFilter === cat.id 
                           ? 'bg-green-100 text-green-700 font-medium' 
                           : 'hover:bg-green-50'
@@ -232,14 +223,14 @@ const RecipeBook = () => {
           </div>
         </div>
 
-        {/* Recipe Grid */}
+        {/* Recipe Flex Container - Using flex instead of grid */}
         {filteredRecipes.length === 0 ? (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-16 text-gray-400 text-lg"
+            className="text-center py-12 sm:py-16 text-gray-400 text-base sm:text-lg"
           >
-            <i className="fa-regular fa-face-frown text-5xl mb-3"></i> <br />
+            <i className="fa-regular fa-face-frown text-4xl sm:text-5xl mb-3"></i> <br />
             No recipes match — try another filter!
           </motion.div>
         ) : (
@@ -247,7 +238,7 @@ const RecipeBook = () => {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="grid md:grid-cols-2 gap-6"
+            className="flex flex-wrap -mx-2"
             id="recipeGrid"
           >
             <AnimatePresence>
@@ -255,44 +246,53 @@ const RecipeBook = () => {
                 <motion.div
                   key={recipe.title}
                   variants={cardVariants}
-                  whileHover={{ y: -5, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}
-                  onClick={() => openRecipe(recipe.title)}
-                  className="flex bg-white rounded-xl p-4 shadow-sm hover:shadow-lg transition cursor-pointer"
+                  whileHover={{ y: -3, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}
+                  onClick={() => openRecipe(recipe)}
+                  className="w-full sm:w-1/2 px-2 mb-4"
                 >
-                  {/* Image */}
-                  {recipe.image ? (
-                    <img 
-                      src={recipe.image} 
-                      alt={recipe.title}
-                      className="w-[150px] h-[120px] object-cover rounded-lg shadow-sm"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="w-[150px] h-[120px] bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg flex items-center justify-center text-gray-500 text-sm border-2 border-dashed">
-                      📷 no image
-                    </div>
-                  )}
-                  
-                  {/* Content */}
-                  <div className="pl-4 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-semibold text-lg text-gray-800">{recipe.title}</h2>
-                      <span className="bg-orange-100 text-orange-800 text-xs px-2 py-0.5 rounded-full border border-orange-300">
-                        <i className="fa-solid fa-drumstick-bite mr-1"></i>non-veg
-                      </span>
-                    </div>
-                    <p className="text-sm text-gray-500 mb-1 flex items-center">
-                      <i className="fa-regular fa-user mr-1"></i> {recipe.author} · 
-                      <span className="text-xs bg-gray-200 px-2 py-0.5 rounded-full ml-1">{recipe.category}</span>
-                    </p>
-                    <p className="text-sm text-gray-700 line-clamp-2">{recipe.method}</p>
-                    <div className="flex justify-between text-xs text-gray-500 mt-2 items-center">
-                      <span className="flex items-center gap-1">
-                        <i className="fa-regular fa-clock"></i> {recipe.time}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <i className="fa-regular fa-calendar"></i> {recipe.date}
-                      </span>
+                  <div className="bg-white rounded-xl p-3 sm:p-4 shadow-sm hover:shadow-lg transition cursor-pointer h-full flex flex-col sm:flex-row">
+                    {/* Image - Responsive */}
+                    {recipe.image ? (
+                      <img 
+                        src={recipe.image} 
+                        alt={recipe.title}
+                        className="w-full sm:w-[120px] md:w-[150px] h-[180px] sm:h-[120px] md:h-[120px] object-cover rounded-lg shadow-sm mb-3 sm:mb-0"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full sm:w-[120px] md:w-[150px] h-[180px] sm:h-[120px] md:h-[120px] bg-gradient-to-br from-gray-200 to-gray-300 rounded-lg flex items-center justify-center text-gray-500 text-xs sm:text-sm border-2 border-dashed mb-3 sm:mb-0">
+                        📷 no image
+                      </div>
+                    )}
+                    
+                    {/* Content - Responsive */}
+                    <div className="sm:pl-4 flex-1">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
+                        <h2 className="font-semibold text-base sm:text-lg text-gray-800 line-clamp-1">
+                          {recipe.title}
+                          {(recipe.type === 'biryani' || recipe.category === 'Biryani') && (
+                            <span className="ml-2 text-[10px] sm:text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full">
+                              Featured Recipe
+                            </span>
+                          )}
+                        </h2>
+                        <span className="bg-orange-100 text-orange-800 text-[10px] sm:text-xs px-2 py-0.5 rounded-full border border-orange-300 self-start sm:self-center w-fit">
+                          <i className="fa-solid fa-drumstick-bite mr-1"></i>non-veg
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-gray-500 mb-1 flex flex-wrap items-center gap-1">
+                        <i className="fa-regular fa-user mr-1"></i> {recipe.author} · 
+                        <span className="text-[10px] sm:text-xs bg-gray-200 px-1.5 sm:px-2 py-0.5 rounded-full">{recipe.category}</span>
+                      </p>
+                      <p className="text-xs sm:text-sm text-gray-700 line-clamp-2">{recipe.method}</p>
+                      <div className="flex flex-wrap justify-between text-[10px] sm:text-xs text-gray-500 mt-2 items-center gap-1">
+                        <span className="flex items-center gap-1">
+                          <i className="fa-regular fa-clock"></i> {recipe.time}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <i className="fa-regular fa-calendar"></i> {recipe.date}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -301,15 +301,15 @@ const RecipeBook = () => {
           </motion.div>
         )}
 
-        {/* Pagination */}
+        {/* Pagination - Responsive */}
         {totalPages > 1 && filteredRecipes.length > 0 && (
-          <div className="flex justify-center items-center mt-10 space-x-2 flex-wrap">
+          <div className="flex justify-center items-center mt-6 sm:mt-8 md:mt-10 space-x-1 sm:space-x-2 flex-wrap gap-1 sm:gap-2">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className={`px-3 py-1 border rounded-lg text-sm ${
+              className={`px-2 sm:px-3 py-1 border rounded-lg text-xs sm:text-sm ${
                 currentPage === 1 
                   ? 'opacity-50 cursor-not-allowed' 
                   : 'hover:bg-gray-100'
@@ -320,14 +320,14 @@ const RecipeBook = () => {
             
             {getPageNumbers().map((page, index) => (
               page === '...' ? (
-                <span key={`dots-${index}`} className="px-2">…</span>
+                <span key={`dots-${index}`} className="px-1 sm:px-2 text-xs sm:text-sm">…</span>
               ) : (
                 <motion.button
                   key={page}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handlePageChange(page)}
-                  className={`px-3 py-1 border rounded-lg text-sm ${
+                  className={`px-2 sm:px-3 py-1 border rounded-lg text-xs sm:text-sm ${
                     currentPage === page 
                       ? 'bg-green-500 text-white border-green-500' 
                       : 'hover:bg-gray-100'
@@ -343,7 +343,7 @@ const RecipeBook = () => {
               whileTap={{ scale: 0.95 }}
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className={`px-3 py-1 border rounded-lg text-sm ${
+              className={`px-2 sm:px-3 py-1 border rounded-lg text-xs sm:text-sm ${
                 currentPage === totalPages 
                   ? 'opacity-50 cursor-not-allowed' 
                   : 'hover:bg-gray-100'
@@ -355,19 +355,6 @@ const RecipeBook = () => {
         )}
       </div>
 
-      {/* Toast Message */}
-      <AnimatePresence>
-        {toastMessage && (
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-full shadow-xl text-sm z-50"
-          >
-            {toastMessage}
-          </motion.div>
-        )}
-      </AnimatePresence>
       <CitiesAndSearches/>
     </div>
   );

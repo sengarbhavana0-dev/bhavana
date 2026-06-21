@@ -1,97 +1,240 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import CitiesAndSearches from '../components/CitiesAndSearches';
+import noImage from '../assets/noimage.jpeg';
+
+// Import local fish images
+import freshCatlaImg from '../assets/fish/Fresh Catla Cut (without Head).jpg';
+import freshRohuImg from '../assets/fish/Fresh Rohu Cut (without Head).jpg';
+import freshTilapiaImg from '../assets/fish/Fresh Tilapia.jpg';
+import freshTilapia2Img from '../assets/fish/Fresh Tilapia (2).jpg';
+import freshTilapia3Img from '../assets/fish/Fresh Tilapia (3).jpg';
+import indianBaasaImg from '../assets/fish/Indian Baasa-Pangasius-Pangas.jpg';
+import kingFishImg from '../assets/fish/King Fish-Surmai-Neymeen-Vanjaram.jpg';
+import murrelImg from '../assets/fish/murrel-Snake Head Fish-Varaal-Bral-Kanna.jpg';
+import pabdaImg from '../assets/fish/Pabda-Pabda Catfish.jpg';
+import paralImg from '../assets/fish/Paral-Giant Danio.jpg';
+import prawnImg from '../assets/fish/Prawn Headless Clean Mid or Small.jpg';
+import whitePomfretImg from '../assets/fish/white pomfret fish.jpg';
+import whiteSnapper2Img from '../assets/fish/White Snapper-Vela Meen (2).jpg';
+import whiteSnapperImg from '../assets/fish/White Snapper-Vela Meen.jpg';
+import yellowFinTunaImg from '../assets/fish/Yellow Fin Tuna-Kera.jpg';
 
 const FishCategory = () => {
   const navigate = useNavigate();
   const [filterSidebarOpen, setFilterSidebarOpen] = useState(false);
   const [activeFilters, setActiveFilters] = useState(['all']);
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState({ title: '', message: '' });
-  const [flyingHeart, setFlyingHeart] = useState(null);
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [categoryBarTop, setCategoryBarTop] = useState(0);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showBulkModal, setShowBulkModal] = useState(false);
+  const [bulkProduct, setBulkProduct] = useState(null);
+  const [failedImages, setFailedImages] = useState({});
+  
+  const categoryBarRef = useRef(null);
+  const scrollContentRef = useRef(null);
 
-  const products = [
+  const products = useMemo(() => [
     {
-      id: 'fish_rohu_cut_1',
-      name: 'Fresh Rohu Cut',
-      price: 350,
-      weight: 'Net Wt. 450 Gm',
-      category: 'rohu',
-      image: 'https://iamfresh.in/resources/assets/image/product/15012022070749.jpg'
-    },
-    {
-      id: 'fish_prawn_clean_2',
-      name: 'Prawn Headless Clean Mid or Small',
-      price: 950,
+      id: 'fish_catla_cut_1',
+      name: 'Fresh Catla Cut (Without Head)',
+      price: 380,
       weight: 'Net Wt. 500 Gm',
       category: 'catla',
-      image: 'https://iamfresh.in/resources/assets/image/product/06012022041558.jpg'
+      mainCategory: 'fish',
+      image: freshCatlaImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_rohu_cut_2',
+      name: 'Fresh Rohu Cut (Without Head)',
+      price: 350,
+      weight: 'Net Wt. 500 Gm',
+      category: 'rohu',
+      mainCategory: 'fish',
+      image: freshRohuImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
     },
     {
       id: 'fish_tilapia_3',
-      name: 'Tilapia',
+      name: 'Fresh Tilapia',
       price: 280,
-      weight: 'Net Wt. 750 Gm',
+      weight: 'Net Wt. 500 Gm',
       category: 'tilapia',
-      image: 'https://iamfresh.in/resources/assets/image/product/06012022040430.jpeg'
+      mainCategory: 'fish',
+      image: freshTilapiaImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
     },
     {
-      id: 'fish_black_pomfret_4',
-      name: 'Black Pomfret',
+      id: 'fish_tilapia_4',
+      name: 'Fresh Tilapia (Premium)',
+      price: 320,
+      weight: 'Net Wt. 500 Gm',
+      category: 'tilapia',
+      mainCategory: 'fish',
+      image: freshTilapia2Img,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_tilapia_5',
+      name: 'Fresh Tilapia (Whole)',
+      price: 300,
+      weight: 'Net Wt. 750 Gm',
+      category: 'tilapia',
+      mainCategory: 'fish',
+      image: freshTilapia3Img,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_baasa_6',
+      name: 'Indian Baasa / Pangasius / Pangas',
+      price: 290,
+      weight: 'Net Wt. 500 Gm',
+      category: 'baasa',
+      mainCategory: 'fish',
+      image: indianBaasaImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_kingfish_7',
+      name: 'King Fish / Surmai / Neymeen / Vanjaram',
+      price: 650,
+      weight: 'Net Wt. 500 Gm',
+      category: 'kingfish',
+      mainCategory: 'fish',
+      image: kingFishImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_murrel_8',
+      name: 'Murrel / Snake Head Fish / Varaal / Bral / Kanna',
+      price: 450,
+      weight: 'Net Wt. 500 Gm',
+      category: 'murrel',
+      mainCategory: 'fish',
+      image: murrelImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_pabda_9',
+      name: 'Pabda / Pabda Catfish',
+      price: 420,
+      weight: 'Net Wt. 500 Gm',
+      category: 'pabda',
+      mainCategory: 'fish',
+      image: pabdaImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_paral_10',
+      name: 'Paral / Giant Danio',
+      price: 250,
+      weight: 'Net Wt. 500 Gm',
+      category: 'paral',
+      mainCategory: 'fish',
+      image: paralImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_prawn_11',
+      name: 'Prawn Headless Clean Mid or Small',
+      price: 950,
+      weight: 'Net Wt. 500 Gm',
+      category: 'prawn',
+      mainCategory: 'fish',
+      image: prawnImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
+    },
+    {
+      id: 'fish_pomfret_12',
+      name: 'White Pomfret Fish',
       price: 550,
       weight: 'Net Wt. 500 Gm',
       category: 'pomfret',
-      image: 'https://iamfresh.in/resources/assets/image/product/15022022060359.jpg'
+      mainCategory: 'fish',
+      image: whitePomfretImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
     },
     {
-      id: 'fish_rohu_with_head_5',
-      name: 'Fresh Rohu Cut (with Head)',
-      price: 280,
-      weight: 'Net Wt. 350 Gm',
-      category: 'rohu',
-      image: 'https://iamfresh.in/resources/assets/image/product/24092018111000.jpg'
-    },
-    {
-      id: 'fish_prawn_6',
-      name: 'Prawn',
-      price: 375,
+      id: 'fish_snapper_13',
+      name: 'White Snapper / Vela Meen',
+      price: 480,
       weight: 'Net Wt. 500 Gm',
-      category: 'prawn',
-      image: 'https://iamfresh.in/resources/assets/image/product/24092018111035.jpg'
+      category: 'snapper',
+      mainCategory: 'fish',
+      image: whiteSnapperImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
     },
     {
-      id: 'fish_black_pomfret_premium_7',
-      name: 'Black Pomfret Premium',
-      price: 650,
-      weight: 'Net Wt. 600 Gm',
-      category: 'pomfret',
-      image: '../images/fishcategories.jpg'
+      id: 'fish_snapper_frozen_14',
+      name: 'Frozen Para Fish',
+      price: 400,
+      weight: 'Net Wt. 500 Gm',
+      category: 'snapper',
+      mainCategory: 'fish',
+      image: whiteSnapper2Img,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
     },
     {
-      id: 'fish_indian_mackerel_8',
-      name: 'Indian Mackerel',
-      price: 320,
-      weight: 'Net Wt. 400 Gm',
-      category: 'mackerel',
-      image: 'https://iamfresh.in/resources/assets/image/product/15012022070749.jpg'
+      id: 'fish_tuna_15',
+      name: 'Yellow Fin Tuna / Kera',
+      price: 520,
+      weight: 'Net Wt. 500 Gm',
+      category: 'tuna',
+      mainCategory: 'fish',
+      image: yellowFinTunaImg,
+      unit: 'kg',
+      inStock: true,
+      buttonType: 'add'
     }
-  ];
+  ], []);
 
   const filterOptions = [
     { value: 'all', label: 'All' },
-    { value: 'rohu', label: 'Rohu' },
     { value: 'catla', label: 'Catla' },
+    { value: 'rohu', label: 'Rohu' },
     { value: 'tilapia', label: 'Tilapia' },
-    { value: 'pomfret', label: 'Pomfret' },
+    { value: 'baasa', label: 'Baasa / Pangasius' },
+    { value: 'kingfish', label: 'King Fish' },
+    { value: 'murrel', label: 'Murrel / Snake Head' },
+    { value: 'pabda', label: 'Pabda' },
+    { value: 'paral', label: 'Paral / Giant Danio' },
     { value: 'prawn', label: 'Prawn' },
-    { value: 'mackerel', label: 'Indian Mackerel' },
-    { value: 'magur', label: 'Magur' },
-    { value: 'vaam', label: 'Vaam' },
-    { value: 'tengra', label: 'Tengra' }
+    { value: 'pomfret', label: 'Pomfret' },
+    { value: 'snapper', label: 'Snapper' },
+    { value: 'tuna', label: 'Tuna' }
   ];
 
   const categories = [
@@ -114,6 +257,72 @@ const FishCategory = () => {
     }
   ];
 
+  // Duplicate categories for seamless infinite scroll
+  const infiniteCategories = useMemo(() => [...categories, ...categories, ...categories], []);
+
+  // Auto-scroll category bar continuously for all screen sizes
+  useEffect(() => {
+    const scrollContainer = categoryBarRef.current;
+    const contentContainer = scrollContentRef.current;
+    
+    if (!scrollContainer || !contentContainer) return;
+
+    let animationId;
+    let isHovered = false;
+    let scrollSpeed = 0.8;
+
+    const scroll = () => {
+      if (!isHovered && scrollContainer) {
+        scrollContainer.scrollLeft += scrollSpeed;
+        
+        const maxScroll = contentContainer.scrollWidth / 3;
+        if (scrollContainer.scrollLeft >= maxScroll) {
+          scrollContainer.scrollLeft -= maxScroll;
+        }
+        if (scrollContainer.scrollLeft <= 0) {
+          scrollContainer.scrollLeft = 0;
+        }
+      }
+      animationId = requestAnimationFrame(scroll);
+    };
+
+    const handleMouseEnter = () => {
+      isHovered = true;
+    };
+
+    const handleMouseLeave = () => {
+      isHovered = false;
+    };
+
+    scrollContainer.scrollLeft = 0;
+    animationId = requestAnimationFrame(scroll);
+    
+    scrollContainer.addEventListener('mouseenter', handleMouseEnter);
+    scrollContainer.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
+      if (scrollContainer) {
+        scrollContainer.removeEventListener('mouseenter', handleMouseEnter);
+        scrollContainer.removeEventListener('mouseleave', handleMouseLeave);
+      }
+    };
+  }, []);
+
+  // Check login status
+  useEffect(() => {
+    const checkLogin = () => {
+      const user = localStorage.getItem('freshUser');
+      setIsLoggedIn(!!user);
+    };
+    checkLogin();
+    
+    window.addEventListener('loginStatusChanged', checkLogin);
+    return () => window.removeEventListener('loginStatusChanged', checkLogin);
+  }, []);
+
   // Get navbar height for sticky positioning
   useEffect(() => {
     const getNavbarHeight = () => {
@@ -130,16 +339,63 @@ const FishCategory = () => {
     return () => window.removeEventListener('resize', getNavbarHeight);
   }, []);
 
-  // Load wishlist from localStorage
+  // Load wishlist and cart from localStorage
   useEffect(() => {
-    const savedWishlist = JSON.parse(localStorage.getItem('freshWishlist')) || [];
+    const savedWishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
     setWishlist(savedWishlist);
     
     const savedCart = JSON.parse(localStorage.getItem('freshCart')) || [];
     setCart(savedCart);
   }, []);
 
-  const toggleFilter = (filterValue) => {
+  // Function to get cart quantity for a product
+  const getCartQuantity = useCallback((productId) => {
+    const cartItem = cart.find(item => item.id === productId);
+    return cartItem ? (cartItem.quantity || 1) : 0;
+  }, [cart]);
+
+  // Function to update cart quantity
+  const updateCartQuantity = useCallback((product, newQuantity, event) => {
+    if (event) {
+      event.stopPropagation();
+    }
+    
+    // Check if quantity reaches 10 or more for bulk enquiry
+    if (newQuantity >= 10 && newQuantity > getCartQuantity(product.id)) {
+      setBulkProduct(product);
+      setShowBulkModal(true);
+      return;
+    }
+    
+    if (newQuantity <= 0) {
+      // Remove from cart
+      const newCart = cart.filter(item => item.id !== product.id);
+      setCart(newCart);
+      localStorage.setItem('freshCart', JSON.stringify(newCart));
+      window.dispatchEvent(new Event('cartUpdated'));
+      
+      toast.info(`${product.name} removed from cart`, {
+        position: "top-right",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        icon: "🐟"
+      });
+      return;
+    }
+    
+    // Update quantity
+    const updatedCart = cart.map(item =>
+      item.id === product.id ? { ...item, quantity: newQuantity } : item
+    );
+    setCart(updatedCart);
+    localStorage.setItem('freshCart', JSON.stringify(updatedCart));
+    window.dispatchEvent(new Event('cartUpdated'));
+  }, [cart, getCartQuantity]);
+
+  const toggleFilter = useCallback((filterValue) => {
     if (filterValue === 'all') {
       setActiveFilters(['all']);
     } else {
@@ -150,49 +406,127 @@ const FishCategory = () => {
         return newFilters.length === 0 ? ['all'] : newFilters;
       });
     }
-  };
+  }, []);
 
-  const filteredProducts = activeFilters.includes('all')
-    ? products
-    : products.filter(p => activeFilters.includes(p.category));
+  const clearAllFilters = useCallback(() => {
+    setActiveFilters(['all']);
+  }, []);
 
-  const showToastMessage = (title, message) => {
-    setToastMessage({ title, message });
-    setShowToast(true);
-    setTimeout(() => {
-      setShowToast(false);
-    }, 3000);
-  };
+  const removeFilter = useCallback((filterValue) => {
+    if (filterValue === 'all') return;
+    
+    setActiveFilters(prev => {
+      const newFilters = prev.filter(f => f !== filterValue);
+      return newFilters.length === 0 ? ['all'] : newFilters;
+    });
+  }, []);
 
-  const addToWishlist = (event, product) => {
+  const filteredProducts = useMemo(() => {
+    if (activeFilters.includes('all')) {
+      return products;
+    }
+    return products.filter(p => activeFilters.includes(p.category));
+  }, [activeFilters, products]);
+
+  const getActiveFilterLabels = useCallback(() => {
+    return activeFilters
+      .filter(f => f !== 'all')
+      .map(f => filterOptions.find(opt => opt.value === f)?.label || f);
+  }, [activeFilters]);
+
+  const addToWishlist = useCallback((event, product) => {
     event.stopPropagation();
     
-    const heartButton = event.currentTarget;
-    const rect = heartButton.getBoundingClientRect();
-    const startX = rect.left + rect.width / 2;
-    const startY = rect.top + rect.height / 2;
+    if (!isLoggedIn) {
+      toast.warning('Please login to add items to your wishlist', {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        onClick: () => {
+          window.dispatchEvent(new CustomEvent('openLoginModal'));
+        }
+      });
+      return;
+    }
     
-    setFlyingHeart({ x: startX, y: startY, id: Date.now() });
-    setTimeout(() => setFlyingHeart(null), 1000);
+    const heartButton = event.currentTarget;
+    const startRect = heartButton.getBoundingClientRect();
+    const startX = startRect.left + startRect.width / 2;
+    const startY = startRect.top + startRect.height / 2;
+    
+    window.dispatchEvent(new CustomEvent('flyingHeart', { 
+      detail: { startX, startY, productId: product.id }
+    }));
     
     const exists = wishlist.some(item => item.id === product.id);
     if (exists) {
       const newWishlist = wishlist.filter(item => item.id !== product.id);
       setWishlist(newWishlist);
-      localStorage.setItem('freshWishlist', JSON.stringify(newWishlist));
-      showToastMessage('Removed from Wishlist!', `${product.name} removed`);
+      localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+      
+      toast.info(`${product.name} removed from wishlist`, {
+        position: "top-right",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        icon: "❤️"
+      });
     } else {
       const newWishlist = [...wishlist, { ...product, quantity: 1 }];
       setWishlist(newWishlist);
-      localStorage.setItem('freshWishlist', JSON.stringify(newWishlist));
-      showToastMessage('Added to Wishlist! ❤️', `${product.name} added successfully`);
+      localStorage.setItem('wishlist', JSON.stringify(newWishlist));
+      
+      toast.success(`${product.name} added to wishlist!`, {
+        position: "top-right",
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        icon: "❤️"
+      });
     }
     
     window.dispatchEvent(new Event('wishlistUpdated'));
-  };
+  }, [isLoggedIn, wishlist]);
 
-  const addToCart = (event, product) => {
+  const addToCart = useCallback((event, product) => {
     event.stopPropagation();
+    
+    const currentQuantity = getCartQuantity(product.id);
+    const newQuantity = currentQuantity + 1;
+    
+    if (newQuantity >= 10) {
+      setBulkProduct(product);
+      setShowBulkModal(true);
+      return;
+    }
+    
+    const cartButton = event.currentTarget;
+    const startRect = cartButton.getBoundingClientRect();
+    const startX = startRect.left + startRect.width / 2;
+    const startY = startRect.top + startRect.height / 2;
+    
+    window.dispatchEvent(new CustomEvent('flyingCartItem', { 
+      detail: { startX, startY, productId: product.id, productName: product.name }
+    }));
+    
+    const cartItem = {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+      category: product.mainCategory, 
+      subCategory: product.category,  
+      weight: product.weight,
+      unit: product.unit || 'kg',
+      quantity: 1
+    };
     
     const exists = cart.some(item => item.id === product.id);
     if (exists) {
@@ -202,18 +536,49 @@ const FishCategory = () => {
       setCart(updatedCart);
       localStorage.setItem('freshCart', JSON.stringify(updatedCart));
     } else {
-      const newCart = [...cart, { ...product, quantity: 1 }];
+      const newCart = [...cart, cartItem];
       setCart(newCart);
       localStorage.setItem('freshCart', JSON.stringify(newCart));
     }
     
-    showToastMessage('Added to Cart! 🛒', `${product.name} added to cart`);
     window.dispatchEvent(new Event('cartUpdated'));
-  };
+    
+    toast.success(`${product.name} added to cart!`, {
+      position: "top-right",
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      icon: "🐟"
+    });
+  }, [cart, getCartQuantity]);
 
-  const isInWishlist = (productId) => {
+  const isInWishlist = useCallback((productId) => {
     return wishlist.some(item => item.id === productId);
-  };
+  }, [wishlist]);
+
+  const handleCategoryClick = useCallback((category, path) => {
+    navigate(path);
+  }, [navigate]);
+
+  const handleProductClick = useCallback((productId) => {
+    navigate(`/product/fish/${productId}`);
+  }, [navigate]);
+
+  const handleBulkEnquiry = useCallback(() => {
+    setShowBulkModal(false);
+    navigate('/bulk-enquiry', { state: { product: bulkProduct } });
+  }, [bulkProduct, navigate]);
+
+  const closeBulkModal = useCallback(() => {
+    setShowBulkModal(false);
+    setBulkProduct(null);
+  }, []);
+
+  const handleImageError = useCallback((productId) => {
+    setFailedImages(prev => ({ ...prev, [productId]: true }));
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -236,9 +601,15 @@ const FishCategory = () => {
   };
 
   const sidebarVariants = {
-    hidden: { x: -320 },
-    visible: { x: 0 },
-    exit: { x: -320 }
+    hidden: { x: '-100%' },
+    visible: { 
+      x: 0,
+      transition: { type: 'spring', damping: 25, stiffness: 200 }
+    },
+    exit: { 
+      x: '-100%',
+      transition: { duration: 0.3 }
+    }
   };
 
   const overlayVariants = {
@@ -247,227 +618,582 @@ const FishCategory = () => {
     exit: { opacity: 0 }
   };
 
-  const toastVariants = {
-    hidden: { x: 400, opacity: 0 },
-    visible: { x: 0, opacity: 1 },
-    exit: { x: 400, opacity: 0 }
-  };
+  const activeFiltersList = getActiveFilterLabels();
 
   return (
-    <div className="bg-gray-100 text-gray-800 font-['Inter'] min-h-screen">
-      {/* Category Bar - Sticky with dynamic top position */}
-      <motion.section 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="bg-[#ded9d7] py-[14px] sticky z-40 shadow-sm transition-all duration-300"
-        style={{ top: `${categoryBarTop}px` }}
-      >
-        <div className="flex justify-center gap-[80px] text-[18px] font-medium flex-wrap px-4">
-          {categories.map((category, index) => (
-            <motion.a
-              key={index}
-              href="#"
-              whileHover={{ scale: 1.05 }}
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(category.path);
-              }}
-              className={`flex items-center gap-[10px] transition ${
-                category.active ? 'text-red-600 font-bold' : 'hover:text-red-600'
-              }`}
-            >
-              <i className={`${category.icon} text-red-600`}></i>
-              {category.name}
-            </motion.a>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* Banner */}
-      <motion.img
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        src="https://iamfresh.in/uploads/banner/15022022064332.jpg"
-        alt="Fish Banner"
-        className="w-full h-[380px] object-cover"
+    <>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+      
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+      
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
       />
+      
+      <div className="bg-gray-100 text-gray-800 min-h-screen" style={{ fontFamily: "'Inter', sans-serif", fontOpticalSizing: 'auto', fontSmoothing: 'antialiased' }}>
+        <style>{`
+          @keyframes wishlist-bounce {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.3); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+          }
+          
+          .animate-wishlist-bounce {
+            animation: wishlist-bounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+          }
+          
+          .fa-heart {
+            filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.5));
+          }
+          
+          .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+          }
+          
+          .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+          
+          @keyframes chipEnter {
+            from {
+              opacity: 0;
+              transform: scale(0.8);
+            }
+            to {
+              opacity: 1;
+              transform: scale(1);
+            }
+          }
+          
+          .filter-chip {
+            animation: chipEnter 0.2s ease-out;
+          }
+          
+          @media (max-width: 768px) {
+            .banner-image {
+              height: 180px;
+              object-fit: cover;
+            }
+          }
+          
+          .product-card {
+            transition: all 0.3s ease;
+          }
+          
+          .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+          }
 
-      {/* Filter Sidebar */}
-      <AnimatePresence>
-        {filterSidebarOpen && (
-          <>
-            <motion.div
-              variants={overlayVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="fixed inset-0 bg-black/40 z-[9998]"
-              onClick={() => setFilterSidebarOpen(false)}
-            />
-            <motion.div
-              variants={sidebarVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 left-0 w-[300px] h-full bg-white shadow-xl z-[9999] flex flex-col"
+          .category-scroll {
+            scroll-behavior: smooth;
+          }
+
+          @keyframes halalPulse {
+            0%, 100% {
+              transform: scale(1);
+              opacity: 0.9;
+            }
+            50% {
+              transform: scale(1.05);
+              opacity: 1;
+            }
+          }
+          
+          .halal-badge {
+            animation: halalPulse 2s ease-in-out infinite;
+          }
+          
+          .rectangle-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            background: #f3f4f6;
+          }
+          
+          .rectangle-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+          
+          .image-failed {
+            border: 3px solid #dc2626;
+            border-radius: 8px;
+            overflow: hidden;
+          }
+          
+          .add-button {
+            background: #10b981;
+            color: white;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+          }
+          
+          .add-button:hover {
+            background: #059669;
+            transform: scale(1.05);
+          }
+          
+          .enquiry-button {
+            background: #f59e0b;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+          }
+          
+          .enquiry-button:hover {
+            background: #d97706;
+            transform: scale(1.05);
+          }
+          
+          .disabled-button {
+            background: #9ca3af;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+          }
+          
+          .product-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+          }
+          
+          .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+          }
+          
+          .price-section {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #e5e7eb;
+          }
+
+          * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+          }
+        `}</style>
+
+        {/* Category Bar */}
+        <motion.section 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="bg-[#ded9d7] py-[12px] md:py-[14px] sticky z-40 shadow-sm transition-all duration-300 overflow-x-hidden"
+          style={{ top: `${categoryBarTop}px` }}
+        >
+          <div 
+            ref={categoryBarRef}
+            className="overflow-x-auto scrollbar-hide category-scroll cursor-grab active:cursor-grabbing"
+            style={{ scrollBehavior: 'auto' }}
+          >
+            <div 
+              ref={scrollContentRef}
+              className="flex gap-[20px] md:gap-[80px] text-[13px] md:text-[18px] font-medium px-4 min-w-max"
             >
-              <div className="flex justify-between items-center px-[20px] py-[16px] border-b">
-                <h3 className="text-[18px] font-semibold">Filter Fish</h3>
-                <button onClick={() => setFilterSidebarOpen(false)} className="text-[20px] hover:text-red-600 transition">
-                  <i className="fa-solid fa-xmark"></i>
+              {infiniteCategories.map((category, index) => (
+                <motion.button
+                  key={`${category.name}-${index}`}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleCategoryClick(category, category.path);
+                  }}
+                  className={`flex items-center gap-[6px] md:gap-[10px] transition whitespace-nowrap ${
+                    category.active ? 'text-red-600 font-bold' : 'hover:text-red-600'
+                  }`}
+                  style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 600, letterSpacing: '-0.02em' }}
+                >
+                  <i className={`${category.icon} text-red-600 text-[12px] md:text-base`}></i>
+                  <span className="text-[12px] md:text-[18px]">{category.name}</span>
+                </motion.button>
+              ))}
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Banner */}
+        <motion.img
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          src="https://iamfresh.in/uploads/banner/15022022064332.jpg"
+          alt="Fish Banner"
+          className="w-full h-[180px] md:h-[380px] object-cover banner-image"
+        />
+
+        {/* Filter Sidebar */}
+        <AnimatePresence>
+          {filterSidebarOpen && (
+            <>
+              <motion.div
+                variants={overlayVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="fixed inset-0 bg-black/40 z-[9998]"
+                onClick={() => setFilterSidebarOpen(false)}
+              />
+              <motion.div
+                variants={sidebarVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="fixed top-0 left-0 w-[280px] md:w-[300px] h-full bg-white shadow-xl z-[9999] flex flex-col"
+              >
+                <div className="flex justify-between items-center px-[16px] md:px-[20px] py-[16px] border-b">
+                  <h3 className="text-[16px] md:text-[18px] font-semibold" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>Filter Fish</h3>
+                  <button onClick={() => setFilterSidebarOpen(false)} className="text-[20px] hover:text-red-600 transition">
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+                <div className="p-[16px] md:p-[20px] overflow-y-auto flex-1 space-y-[12px] md:space-y-[14px] text-[14px] md:text-[15px]">
+                  {filterOptions.map(option => (
+                    <label key={option.value} className="flex items-center gap-[10px] cursor-pointer hover:text-red-600" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>
+                      <input
+                        type="checkbox"
+                        checked={activeFilters.includes(option.value)}
+                        onChange={() => toggleFilter(option.value)}
+                        className="w-4 h-4"
+                      />
+                      <span className="text-sm md:text-base">{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+                {activeFiltersList.length > 0 && (
+                  <div className="p-4 border-t">
+                    <button
+                      onClick={clearAllFilters}
+                      className="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition text-sm font-medium"
+                      style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
+                    >
+                      Clear All Filters
+                    </button>
+                  </div>
+                )}
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* Products Section - Updated with responsive grid and product count */}
+        <section className="px-[16px] md:px-[80px] py-[30px] md:py-[30px]">
+          <div className="flex items-center gap-3 mb-[20px] md:mb-[4px] flex-wrap">
+            <motion.h2 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-[20px] md:text-[24px] font-semibold whitespace-nowrap"
+              style={{ 
+                fontFamily: "'Playfair Display', serif", 
+                background: 'linear-gradient(135deg, #dc2626, #f97316)', 
+                backgroundClip: 'text', 
+                WebkitBackgroundClip: 'text', 
+                color: 'transparent',
+                fontWeight: 700,
+                letterSpacing: '-0.02em'
+              }}
+            >
+              Fresh Fish
+            </motion.h2>
+
+            {activeFiltersList.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                {activeFiltersList.map((filter, index) => {
+                  const filterValue = filterOptions.find(opt => opt.label === filter)?.value || filter.toLowerCase();
+                  return (
+                    <motion.span
+                      key={filter}
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="filter-chip inline-flex items-center gap-2 bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-sm"
+                      style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
+                    >
+                      <i className="fa-solid fa-tag text-xs"></i>
+                      {filter}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                          removeFilter(filterValue);
+                        }}
+                        className="hover:bg-green-200 rounded-full w-5 h-5 flex items-center justify-center transition"
+                      >
+                        <i className="fa-solid fa-xmark text-xs"></i>
+                      </button>
+                    </motion.span>
+                  );
+                })}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    clearAllFilters();
+                  }}
+                  className="inline-flex items-center gap-1 bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-1.5 rounded-full text-sm transition"
+                  style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
+                >
+                  <i className="fa-solid fa-trash-can text-xs"></i>
+                  Clear All
                 </button>
               </div>
-              <div className="p-[20px] overflow-y-auto flex-1 space-y-[14px] text-[15px]">
-                {filterOptions.map(option => (
-                  <label key={option.value} className="flex items-center gap-[10px] cursor-pointer hover:text-red-600">
-                    <input
-                      type="checkbox"
-                      checked={activeFilters.includes(option.value)}
-                      onChange={() => toggleFilter(option.value)}
-                    />
-                    {option.label}
-                  </label>
-                ))}
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+            )}
 
-      {/* Products Section */}
-      <section className="px-[80px] py-[60px]">
-        <div className="flex justify-between items-center mb-[30px]">
-          <motion.h2 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-[24px] font-semibold"
-          >
-            Fresh Fish
-          </motion.h2>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setFilterSidebarOpen(true)}
-            className="flex items-center gap-[6px] border px-[12px] py-[6px] rounded hover:bg-gray-100 transition"
-          >
-            <i className="fa-solid fa-filter"></i>
-            FILTER
-          </motion.button>
-        </div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]"
-        >
-          {filteredProducts.map((product) => (
-            <motion.div
-              key={product.id}
-              variants={cardVariants}
-              whileHover={{ y: -5, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}
-              className="bg-white rounded-lg shadow-md overflow-hidden product-card"
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setFilterSidebarOpen(true)}
+              className="flex items-center gap-[6px] border px-[10px] md:px-[12px] py-[4px] md:py-[6px] rounded hover:bg-gray-100 transition text-sm md:text-base ml-auto"
+              style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
             >
-              <div className="relative">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-[220px] w-full object-cover"
-                />
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={(e) => addToWishlist(e, product)}
-                  className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-md transition-all ${
-                    isInWishlist(product.id) ? 'bg-red-500' : 'bg-white'
-                  }`}
-                >
-                  <i className={`fa-regular fa-heart ${isInWishlist(product.id) ? 'text-white' : 'text-red-500'}`}></i>
-                </motion.button>
-              </div>
-              <div className="p-[15px]">
-                <h3 className="font-medium text-lg line-clamp-2 min-h-[56px]">{product.name}</h3>
-                <p className="text-gray-500 text-[13px]">{product.weight}</p>
-                <p className="text-[20px] font-semibold mt-[10px] text-green-600">₹ {product.price}</p>
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={(e) => addToCart(e, product)}
-                  className="mt-3 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition add-to-cart-btn"
-                >
-                  ADD TO CART
-                </motion.button>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
+              <i className="fa-solid fa-filter text-xs md:text-sm"></i>
+              <span>FILTER</span>
+            </motion.button>
+          </div>
 
-      {/* FAQ Section */}
-      <section className="px-[80px] py-[60px] bg-white">
-        <h2 className="text-[24px] font-semibold mb-[20px]">Frequently Asked Questions</h2>
-        <div className="space-y-[20px]">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <p className="font-semibold">Q: {faq.q}</p>
-              <p className="text-gray-600 mt-[6px] leading-[26px]">Ans: {faq.a}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+          {/* Product Count */}
+          <div className="mb-4 text-sm text-gray-500" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>
+            Showing {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
+          </div>
 
-      {/* Cities and Searches Section */}
-      <CitiesAndSearches />
-
-      {/* Toast Message */}
-      <AnimatePresence>
-        {showToast && (
+          {/* Responsive Grid Layout - 2 columns on desktop, 1 column on mobile */}
           <motion.div
-            variants={toastVariants}
+            variants={containerVariants}
             initial="hidden"
             animate="visible"
-            exit="exit"
-            transition={{ type: 'spring', damping: 20 }}
-            className="fixed top-5 right-5 bg-white rounded-lg shadow-xl z-[10000] flex items-center gap-3 p-4 min-w-[300px] border-l-4 border-red-500"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
           >
-            <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
-              <i className="fa-solid fa-heart text-red-500 text-xl"></i>
-            </div>
-            <div className="flex-1">
-              <div className="font-semibold text-gray-800 text-base">{toastMessage.title}</div>
-              <div className="text-sm text-gray-500 mt-0.5">{toastMessage.message}</div>
-            </div>
+            {filteredProducts.map((product, index) => {
+              const cartQuantity = getCartQuantity(product.id);
+              const inCart = cartQuantity > 0;
+              const hasImageFailed = failedImages[product.id];
+              const shouldShowRedBorder = hasImageFailed;
+              const currentImageSrc = hasImageFailed ? noImage : product.image;
+              const buttonType = product.buttonType || 'add';
+              
+              return (
+                <motion.div
+                  key={product.id}
+                  variants={cardVariants}
+                  custom={index}
+                  onClick={() => handleProductClick(product.id)}
+                  className="bg-white rounded-lg shadow-md overflow-hidden product-card cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                >
+                  <div className={`rectangle-image-container relative ${shouldShowRedBorder ? 'image-failed' : ''}`}>
+                    <img
+                      src={currentImageSrc}
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                      onError={() => handleImageError(product.id)}
+                    />
+                    
+                    {/* HALAL FOOD SYMBOL - Top Left Corner */}
+                    <div className="absolute top-1 left-1 z-10 w-10 h-10">
+                      <img 
+                        src="https://beta.iamfresh.in/assets/image/halal-food.png" 
+                        alt="Halal Certified"
+                        className="halal-badge w-4 h-4 md:w-4 md:h-4 object-contain"
+                        title="Halal Certified Product"
+                      />
+                    </div>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      onClick={(e) => addToWishlist(e, product)}
+                      className="heart-button absolute top-2 right-2 w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center shadow-md transition-all z-10"
+                      style={{ backgroundColor: isInWishlist(product.id) ? '#ef4444' : 'white' }}
+                    >
+                      <i className={`fa-regular fa-heart text-xs md:text-sm ${isInWishlist(product.id) ? 'text-white' : 'text-red-500'}`}></i>
+                    </motion.button>
+                  </div>
+                  
+                  <div className="p-3 md:p-4 flex flex-col flex-1">
+                    <div className="product-info">
+                      <h3 className="font-medium text-sm md:text-base line-clamp-2 min-h-[40px] md:min-h-[48px]" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, letterSpacing: '-0.02em' }}>{product.name}</h3>
+                      <p className="text-gray-500 text-[10px] md:text-xs mt-1" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>{product.weight}</p>
+                    </div>
+                    
+                    <div className="price-section flex items-center justify-between mt-3">
+                      <div className="flex items-baseline gap-1">
+                        <p className="text-[15px] md:text-[17px] font-bold text-green-600" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}>₹{product.price}</p>
+                        <p className="text-[9px] text-gray-400" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>/{product.unit}</p>
+                      </div>
+                      
+                      {buttonType === 'add' && inCart ? (
+                        // In cart quantity controls for ADD button products
+                        <div className="flex items-center gap-1 bg-green-600 rounded-md px-2 py-1">
+                          <button
+                            onClick={(e) => updateCartQuantity(product, cartQuantity - 1, e)}
+                            className="text-white font-bold text-base w-5 h-5 flex items-center justify-center hover:bg-green-700 rounded transition-colors"
+                            style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}
+                          >
+                            −
+                          </button>
+                          <span className="text-white text-sm font-semibold min-w-[20px] text-center" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>
+                            {cartQuantity}
+                          </span>
+                          <button
+                            onClick={(e) => updateCartQuantity(product, cartQuantity + 1, e)}
+                            className="text-white font-bold text-base w-5 h-5 flex items-center justify-center hover:bg-green-700 rounded transition-colors"
+                            style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}
+                          >
+                            +
+                          </button>
+                        </div>
+                      ) : buttonType === 'add' ? (
+                        // Regular ADD button for in-stock products
+                        <button
+                          onClick={(e) => addToCart(e, product)}
+                          className="add-button text-white text-xs font-medium px-3 py-1.5 rounded-md transition whitespace-nowrap"
+                        >
+                          ADD
+                        </button>
+                      ) : buttonType === 'enquiry' ? (
+                        // ENQUIRY button
+                        <button className="enquiry-button text-white text-xs font-medium px-3 py-1.5 rounded-md transition whitespace-nowrap">
+                          <i className="fa-regular fa-envelope mr-1"></i> ENQUIRY
+                        </button>
+                      ) : buttonType === 'disabled' ? (
+                        // Disabled button
+                        <button className="disabled-button text-white text-xs font-medium px-3 py-1.5 rounded-md cursor-not-allowed whitespace-nowrap" disabled>
+                          OUT OF STOCK
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* Flying Heart Animation */}
-      <AnimatePresence>
-        {flyingHeart && (
-          <motion.div
-            initial={{ x: flyingHeart.x, y: flyingHeart.y, scale: 1, opacity: 1 }}
-            animate={{ 
-              x: flyingHeart.x + 150, 
-              y: flyingHeart.y - 200, 
-              scale: 0, 
-              opacity: 0 
-            }}
-            transition={{ duration: 1, ease: 'easeOut' }}
-            className="fixed text-red-500 text-3xl pointer-events-none z-[9999]"
-          >
-            <i className="fa-solid fa-heart"></i>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          {/* No Products Message */}
+          {filteredProducts.length === 0 && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-center py-12"
+            >
+              <i className="fa-solid fa-fish text-6xl text-gray-300 mb-4"></i>
+              <p className="text-gray-500 text-lg" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}>No products found</p>
+              <button
+                onClick={clearAllFilters}
+                className="mt-4 text-green-600 hover:text-green-700 font-medium"
+                style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
+              >
+                Clear all filters
+              </button>
+            </motion.div>
+          )}
+        </section>
+
+        {/* FAQ Section */}
+        <section className="px-[16px] md:px-[80px] py-[30px] md:py-[60px] bg-white">
+          <h2 className="text-[20px] md:text-[24px] font-semibold mb-[16px] md:mb-[20px]" style={{ fontFamily: "'Playfair Display', serif", background: 'linear-gradient(135deg, #1f2937, #4b5563)', backgroundClip: 'text', WebkitBackgroundClip: 'text', color: 'transparent', fontWeight: 700 }}>Frequently Asked Questions</h2>
+          <div className="space-y-[16px] md:space-y-[20px]">
+            {faqs.map((faq, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <p className="font-semibold text-sm md:text-base" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 600 }}>Q: {faq.q}</p>
+                <p className="text-gray-600 mt-[4px] md:mt-[6px] leading-[22px] md:leading-[26px] text-sm md:text-base" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, lineHeight: 1.5 }}>Ans: {faq.a}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        <CitiesAndSearches />
+
+        {/* Bulk Enquiry Modal */}
+        <AnimatePresence>
+          {showBulkModal && bulkProduct && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/60 z-[10000]"
+                onClick={closeBulkModal}
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-md bg-white rounded-2xl shadow-2xl z-[10001] overflow-hidden"
+              >
+                <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                      <i className="fa-solid fa-truck-fast text-white text-xl"></i>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 700 }}>Bulk Enquiry</h3>
+                      <p className="text-orange-100 text-sm" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>Get special pricing for bulk orders</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-6">
+                  <div className="bg-orange-50 rounded-lg p-4 mb-4">
+                    <p className="text-sm text-gray-600 mb-2" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}>You're ordering 10+ units of:</p>
+                    <p className="font-semibold text-gray-800" style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600 }}>{bulkProduct.name}</p>
+                    <p className="text-green-600 font-medium mt-1" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 500 }}>₹{bulkProduct.price} per {bulkProduct.unit || 'kg'}</p>
+                  </div>
+                  
+                  <p className="text-gray-600 text-sm mb-6" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, lineHeight: 1.5 }}>
+                    For bulk orders of 10 or more units, we offer special discounted pricing and dedicated support. 
+                    Please fill out the bulk enquiry form to get the best rates.
+                  </p>
+                  
+                  <div className="flex gap-3">
+                    <button
+                      onClick={closeBulkModal}
+                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition font-medium"
+                      style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={handleBulkEnquiry}
+                      className="flex-1 px-4 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg hover:from-orange-600 hover:to-orange-700 transition font-medium shadow-md"
+                      style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
+                    >
+                      Continue to Enquiry
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </div>
+    </>
   );
 };
 

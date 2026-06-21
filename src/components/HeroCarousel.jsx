@@ -8,9 +8,9 @@ const HeroCarousel = () => {
 
   // Banner images
   const banners = [
-    "https://iamfresh.in/resources/assets/frontend/img/banner1.jpg",
-    "https://iamfresh.in/resources/assets/frontend/img/banner1.jpg",
-    "https://iamfresh.in/resources/assets/frontend/img/banner1.jpg"
+    "https://iamfresh.in/assets/frontend/img/banner1.jpg",
+    "https://iamfresh.in/assets/frontend/img/banner1.jpg",
+    "https://iamfresh.in/assets/frontend/img/banner1.jpg"
   ];
 
   // Auto-slide functionality
